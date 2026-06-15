@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ai": "^6.0.38",
+    "node-fetch": "^2.7.0",
+    "postgres": "^3.4.8",
+    "zhipu-ai-provider": "^0.2.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@esbuild/android-arm64": "^0.28.0",
+    "@playwright/test": "^1.57.0",
+    "@remotion/cli": "^4.0.0",
+    "@rolldown/binding-android-arm64": "^1.0.2",
+    "@types/node": "^25.9.3",
+    "@types/node-fetch": "^2.6.13",
+    "@vitest/ui": "^4.1.8",
+    "remotion": "^4.0.0",
+    "vitest": "^4.1.8"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "preview": "npx remotion studio src/Video.tsx",
+    "build": "npx remotion render src/Video.tsx",
+    "test": "vitest run"
+  }
+}
