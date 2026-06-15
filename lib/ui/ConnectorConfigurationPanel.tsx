@@ -8,6 +8,8 @@ interface Props {
 
 export const ConnectorConfigurationPanel: React.FC<Props> = ({ controller }) => {
   const [activeConnector, setActiveConnector] = useState<string>('local-ollama');
+  const [endpoint, setEndpoint] = useState<string>('http://localhost:11434');
+  const [model, setModel] = useState<string>('llama3.1');
 
   const handleConnectorChange = (id: string) => {
     setActiveConnector(id);
@@ -20,7 +22,7 @@ export const ConnectorConfigurationPanel: React.FC<Props> = ({ controller }) => 
         ⚙️ Connector Configuration
       </h2>
       
-      <div className="grid grid-cols-2 gap-4">
+      <div className="space-y-4">
         <div>
           <label className="block text-sm text-slate-400 mb-1">Active Connector</label>
           <select 
@@ -28,10 +30,30 @@ export const ConnectorConfigurationPanel: React.FC<Props> = ({ controller }) => 
             onChange={(e) => handleConnectorChange(e.target.value)}
             className="w-full bg-slate-800 p-2 rounded border border-slate-600"
           >
-            <option value="local-ollama">Local LLM (Ollama)</option>
-            <option value="marketing-agent">Marketing Agent API</option>
-            <option value="search-grounding">Search/GMB Grounding</option>
+            <option value="local-ollama">Ollama</option>
+            <option value="lm-studio">LM Studio</option>
+            <option value="llama-cpp">llama.cpp</option>
           </select>
+        </div>
+
+        <div>
+          <label className="block text-sm text-slate-400 mb-1">API Endpoint</label>
+          <input 
+            type="text" 
+            value={endpoint} 
+            onChange={(e) => setEndpoint(e.target.value)}
+            className="w-full bg-slate-800 p-2 rounded border border-slate-600 font-mono text-sm"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm text-slate-400 mb-1">Model Name</label>
+          <input 
+            type="text" 
+            value={model} 
+            onChange={(e) => setModel(e.target.value)}
+            className="w-full bg-slate-800 p-2 rounded border border-slate-600"
+          />
         </div>
       </div>
     </div>
